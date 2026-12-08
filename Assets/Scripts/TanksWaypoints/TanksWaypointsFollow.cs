@@ -89,6 +89,12 @@ public class TanksWaypointsFollow : MonoBehaviour {
         graph.AStar(currentNode, waypoints[4]);
         currentWP = 0;
     }
+    
+    // Ir aos barracóns(waypoint 9)
+    public void GotoBunkhouses() {
+        graph.AStar(currentNode, waypoints[8]);
+        currentWP = 0;
+    }
 
     // =============================================================================
     // BUCLE DE MOVEMENTO (LateUpdate)

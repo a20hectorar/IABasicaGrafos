@@ -29,7 +29,7 @@ public class WalkWaypoints : MonoBehaviour
     public float rotationSpeed = 4f;
     
     // Índice do waypoint actual no array (0 = primeiro waypoint)
-    public int currentNode = 0;
+    public int currentNode;
 
     // =============================================================================
     // LÓXICA PRINCIPAL DE NAVEGACIÓN
@@ -41,21 +41,21 @@ public class WalkWaypoints : MonoBehaviour
     {
         // Establecer obxectivo mantendo altura Y actual
         goal = new Vector3( path[currentNode].transform.position.x,
-                            this.transform.position.y,
+                            transform.position.y,
                             path[currentNode].transform.position.z);
 
         // Calcular dirección cara ao obxectivo
-        Vector3 direction = goal - this.transform.position;
+        Vector3 direction = goal - transform.position;
 
         // Se aínda non chegou ao waypoint
         if (direction.magnitude > accuracy)
         {
             // Rotar suavemente cara á dirección obxectivo
-            this.transform.rotation = Quaternion.Slerp(this.transform.rotation,
+            transform.rotation = Quaternion.Slerp(transform.rotation,
                                                         Quaternion.LookRotation(direction),
                                                         Time.deltaTime * rotationSpeed);
             // Mover cara adiante
-            this.transform.Translate(0, 0, speed * Time.deltaTime);
+            transform.Translate(0, 0, speed * Time.deltaTime);
         }
         else
         {
